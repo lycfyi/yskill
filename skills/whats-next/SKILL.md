@@ -210,6 +210,11 @@ for options:
 - Sequence matters: if question 2 only makes sense under one answer to question 1,
   ask only question 1 now and follow up after.
 
+Before the AskUserQuestion call, apply any session/tab naming rule the user's
+instructions define (e.g. a status prefix in CLAUDE.md): the session now waits on the
+user, so the name should say so. Rename again in step 5 when work resumes. A skill run
+is not an exemption from those rules.
+
 ### 5. Act immediately
 
 After the user answers, execute the chosen option without re-confirming. The whole point
