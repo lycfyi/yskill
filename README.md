@@ -42,6 +42,7 @@ Also in this repo, for Claude Code only:
 | [`idle-return`](#the-hook-idle-return) | hook | After you have been away for 3 hours, the agent runs `whats-next` before it answers your next message |
 | [`hud`](mods/hud/README.md) | mod | A heads-up display above the prompt: context fill, repo state, turn progress with time estimates, and after you step away a recap plus an automatic `/whats-next` |
 | [`session-sync`](mods/session-sync/README.md) | mod | Several sessions on one topic see each other's decisions at your next message; `/converge` lists where they disagree |
+| [`vnc-agent-desktop`](docs/vnc-agent-desktop.md) | doc | How an agent drives a desktop app (WeChat) in its own Tart VM over VNC without taking your mouse: setup, MCP tool list, guards, operating notes to paste as a prompt |
 
 **Which one do I want?** `human-context-rebuild` tells you where you are; `whats-next` tells
 you where you are *and* hands you the next move as clickable options (plus a verdict on
@@ -383,6 +384,7 @@ yskills/
 ├── .claude-plugin/
 │   ├── plugin.json                # Claude Code plugin manifest
 │   └── marketplace.json           # marketplace catalog (this repo is its own marketplace)
+├── docs/vnc-agent-desktop.md      # write-up: an agent's own Mac via Tart + VNC
 ├── docs/images/                   # the README figures; src/ has the HTML they are drawn from
 ├── install.sh                     # cross-agent installer
 └── scripts/
