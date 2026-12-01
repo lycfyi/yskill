@@ -103,6 +103,11 @@ Then sort every open item by **who must act next**:
 - **The agent can do it** — everything else, including reversible work that follows
   from the original request, polling, verifying what the agent can reach, and writing
   results to files. These never become questions.
+- **A decision the agent can make** — reversible, with a safe default, and not in the
+  "needs the user" list above (merge, deploy, production writes, outward sends, money,
+  design or copy sign-off, judgments with no default, access). Make it, act on it, and
+  tell the user in one line: "I went with X; say if you want Y." Record it as the
+  agent's choice, not the user's. It is not a question and it is not counted.
 
 Rank the "needs the user" items: first what blocks the most other work, then anything
 with a deadline or something that expires (a token, a hold, a review window), then
@@ -112,7 +117,7 @@ in this conversation is not open — act on it.
 Trust the conversation record over memory of intent: if a step was described but no tool
 call shows it happened, it did not happen.
 
-### 2. Brief recap first (3–5 lines, plus one line per item that needs the user)
+### 2. Brief recap first (3–6 lines)
 
 Before asking anything, print a tight orientation so the choices make sense. Order:
 verdict, then what needs the user, then the state lines.
@@ -128,18 +133,20 @@ verdict, then what needs the user, then the state lines.
   If closing loses nothing, say so explicitly — permission to close is the answer the
   user most often needs. If not closable, name the single cheapest action that would
   make it closable (e.g. "把结论写进 handoff 文档就能关").
-- **Second, always: what needs the user.** Start with the count — "需要你的有 2 件" or
-  "没有要你做的事". Then one line per item, in the rank order from step 1:
-  where it came from (which PR, message, doc, or earlier turn), one clause of
-  background, what exactly they must do, and what it unblocks. Write a decision as a
-  concrete example with real names and numbers, not as an abstract policy question.
-  An item the questions in step 4 will cover still gets its line here, so the user
-  sees the whole list before the dialog opens. Show at most 5; if there are more,
-  say how many more and that they come next round.
-  For access items (a login, a secret, a device), give the exact step: the command,
-  the URL, the account. These usually cannot be options; they are instructions.
+- **Second, always: the ONE thing that needs the user now** — the top-ranked item
+  from step 1, or "没有要你做的事". Never a list, never a count: no "需要你的有 5 件",
+  no "还在等你的 3 件", no numbered backlog of pending decisions. A list makes the user
+  reload context for every item, and by item 4 the context for item 1 is gone. The
+  other items wait; each comes up on its own when the work reaches it.
+  Write the item so it stands alone: where it came from (which PR, message, doc, or
+  earlier turn, and when), one clause of background, a concrete example with real
+  names and numbers (not an abstract policy question), what each answer leads to, and
+  what it unblocks. The user must not need to scroll back.
+  For an access item (a login, a secret, a device), give the exact step: the command,
+  the URL, the account. It usually cannot be an option; it is an instruction.
 - **Third: what the agent will do on its own** — one line, "我接下来自己做：…", for
-  the agent-doable items. No question about them.
+  the agent-doable items, plus one line for each default the agent chose ("我按 X 定了，
+  要改说一声"). No question about them.
 - One line: what this session is about.
 - One line: last completed milestone.
 - One line, whenever code is involved: deploy status in plain words — "已部署到
@@ -191,11 +198,12 @@ Not fork points (never ask these):
 
 ### 4. Ask via AskUserQuestion
 
-One single AskUserQuestion call, 1–3 questions max, batched together. The questions go
-to the top-ranked "needs the user" items. If more than 3 such decisions exist, ask the
-top 3 now and say in the recap that the rest come after. Each question must stand on
-its own in the dialog: name the item, its source, and what the answer unblocks. Rules
-for options:
+One AskUserQuestion call with ONE question: the top-ranked "needs the user" item from
+the recap. Do not mention how many other items wait. Add a second question in the same
+call only when it is about the same item (e.g. which option, then which wording) and
+answering both at once saves a round. Each question must stand on its own in the
+dialog: name the item, its source and time, and what the answer unblocks. Rules for
+options:
 
 - 2–4 options, each a concrete action phrased so that clicking it is sufficient — the
   user should never need to type a follow-up for the option to be executable.
